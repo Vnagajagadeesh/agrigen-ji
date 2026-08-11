@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AgriGenji AI - Smart Farming</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i data-lucide="leaf"></i>
+            </div>
+
+            <div>
+                <h1>AgriGenji AI</h1>
+                <span>Smart Farming, Stronger Tomorrow</span>
+            </div>
+        </div>
+
+        <nav class="navigation">
+
+            <a href="#" class="nav-item active">
+                <i data-lucide="home"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i data-lucide="scan-line"></i>
+                <span>Diagnosis</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i data-lucide="cloud-sun"></i>
+                <span>Weather</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i data-lucide="sprout"></i>
+                <span>Crop Advisory</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i data-lucide="bar-chart-3"></i>
+                <span>Market Prices</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i data-lucide="newspaper"></i>
+                <span>Reports</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i data-lucide="history"></i>
+                <span>History</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i data-lucide="users"></i>
+                <span>Community</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+
+        <!-- AI ASSISTANT -->
+
+        <div class="ai-assistant">
+
+            <div class="assistant-title">
+                <span>
+                    <i data-lucide="bot"></i>
+                    AI Assistant
+                </span>
+
+                <small>● Online</small>
+            </div>
+
+            <div class="robot">
+                🤖
+            </div>
+
+            <div class="assistant-message">
+                <strong>Hi Farmer! 👋</strong>
+                <p>How can I help you today?</p>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <button class="menu-btn">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <div class="search-box">
+                <i data-lucide="search"></i>
+                <input
+                    type="text"
+                    placeholder="Ask anything about your crop..."
+                >
+            </div>
+
+            <div class="location">
+                <i data-lucide="map-pin"></i>
+
+                <div>
+                    <strong>Vijayawada, Andhra Pradesh</strong>
+                    <small>Lat 16.5062° N, Long 80.6480° E</small>
+                </div>
+            </div>
+
+            <div class="notification">
+                <i data-lucide="bell"></i>
+                <span>3</span>
+            </div>
+
+            <button class="language">
+                EN
+                <i data-lucide="chevron-down"></i>
+            </button>
+
+            <div class="profile">
+                👨‍🌾
+                <span></span>
+            </div>
+
+        </header>
+
+
+        <!-- ================= HERO ================= -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <h2>AI-Powered Crop Health & Climate Advisory</h2>
+
+                <p>
+                    Real-time insights. Smarter decisions. Better harvests.
+                </p>
+
+                <div class="quick-actions">
+
+                    <div class="quick-action">
+                        <i data-lucide="upload"></i>
+                        <div>
+                            <strong>Upload</strong>
+                            <small>Crop Image</small>
+                        </div>
+                    </div>
+
+                    <div class="quick-action">
+                        <i data-lucide="scan"></i>
+                        <div>
+                            <strong>AI Analysis</strong>
+                            <small>Instant Diagnosis</small>
+                        </div>
+                    </div>
+
+                    <div class="quick-action">
+                        <i data-lucide="heart-pulse"></i>
+                        <div>
+                            <strong>Get Advice</strong>
+                            <small>Actionable Steps</small>
+                        </div>
+                    </div>
+
+                    <div class="quick-action">
+                        <i data-lucide="bell-ring"></i>
+                        <div>
+                            <strong>Weather Check</strong>
+                            <small>Smart Timing</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- WEATHER -->
+
+            <div class="live-weather">
+
+                <div class="weather-header">
+                    <strong>Live Weather</strong>
+                    <span>● Live</span>
+                </div>
+
+                <div class="weather-main">
+
+                    <div class="weather-temperature">
+                        <div class="weather-icon">🌤️</div>
+                        <div>
+                            <strong>29°C</strong>
+                            <small>Partly Cloudy</small>
+                        </div>
+                    </div>
+
+                    <div class="weather-data">
+
+                        <div>
+                            <span>💧 Humidity</span>
+                            <strong>78%</strong>
+                        </div>
+
+                        <div>
+                            <span>🌬 Wind Speed</span>
+                            <strong>8 km/h</strong>
+                        </div>
+
+                        <div>
+                            <span>🌧 Rain Chance</span>
+                            <strong>30%</strong>
+                        </div>
+
+                        <div>
+                            <span>🌡 Feels Like</span>
+                            <strong>31°C</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="weather-footer">
+                    Updated just now
+                    <a href="#">View full forecast →</a>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FIRST ROW ================= -->
+
+        <section class="dashboard-grid">
+
+
+            <!-- UPLOAD -->
+
+            <div class="card upload-card">
+
+                <h3>1. Upload Diseased Leaf Image</h3>
+
+                <div class="upload-area" id="uploadArea">
+
+                    <i data-lucide="cloud-upload"></i>
+
+                    <strong>Drag & Drop or Click to Upload</strong>
+
+                    <span>JPG, PNG up to 10MB</span>
+
+                    <input type="file" id="imageInput" accept="image/*">
+
+                </div>
+
+                <div class="uploaded-image">
+
+                    <img
+                        id="preview"
+                        src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=700&q=80"
+                        alt="Crop leaf"
+                    >
+
+                    <button id="removeImage">×</button>
+
+                    <div class="image-info">
+                        <span>leaf_image.jpg</span>
+                        <span>525 KB ✓</span>
+                    </div>
+
+                </div>
+
+                <button class="analyze-btn" id="analyzeBtn">
+                    ✨ Analyze with AI
+                </button>
+
+            </div>
+
+
+            <!-- DIAGNOSIS -->
+
+            <div class="card diagnosis-card">
+
+                <h3>2. AI Diagnosis Result</h3>
+
+                <span class="confidence-label">High Confidence</span>
+
+                <div class="diagnosis-main">
+
+                    <div>
+                        <h2>Rice Leaf Blast</h2>
+
+                        <em>Pyricularia oryzae</em>
+                    </div>
+
+                    <div class="confidence-circle">
+                        <strong>92%</strong>
+                        <span>Confidence</span>
+                    </div>
+
+                </div>
+
+                <div class="symptoms">
+
+                    <h4>Symptoms Detected</h4>
+
+                    <p>✓ Spindle-shaped lesions</p>
+                    <p>✓ Gray center with brown border</p>
+                    <p>✓ Common in humid conditions</p>
+                    <p>✓ Affects photosynthesis</p>
+
+                </div>
+
+                <div class="risk">
+
+                    <div>
+                        <span>Disease Risk in Your Area</span>
+                        <strong>High</strong>
+                    </div>
+
+                    <div class="risk-bar">
+                        <span></span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FORECAST -->
+
+            <div class="card forecast-card">
+
+                <h3>5-Day Weather & Disease Risk Forecast</h3>
+
+                <div class="forecast">
+
+                    <div class="day">
+                        <span>☀️</span>
+                        <small>Today</small>
+                        <strong>29°C</strong>
+                        <div class="bar">
+                            <span style="height:30%"></span>
+                        </div>
+                        <b>30%</b>
+                        <label>Moderate</label>
+                    </div>
+
+                    <div class="day">
+                        <span>☀️</span>
+                        <small>Day 2</small>
+                        <strong>28°C</strong>
+                        <div class="bar">
+                            <span style="height:15%"></span>
+                        </div>
+                        <b>15%</b>
+                        <label class="low">Low</label>
+                    </div>
+
+                    <div class="day">
+                        <span>🌧️</span>
+                        <small>Day 3</small>
+                        <strong>28°C</strong>
+                        <div class="bar">
+                            <span style="height:65%"></span>
+                        </div>
+                        <b>65%</b>
+                        <label class="high">High</label>
+                    </div>
+
+                    <div class="day">
+                        <span>🌧️</span>
+                        <small>Day 4</small>
+                        <strong>27°C</strong>
+                        <div class="bar">
+                            <span style="height:72%"></span>
+                        </div>
+                        <b>72%</b>
+                        <label class="high">High</label>
+                    </div>
+
+                    <div class="day">
+                        <span>🌤️</span>
+                        <small>Day 5</small>
+                        <strong>27°C</strong>
+                        <div class="bar">
+                            <span style="height:40%"></span>
+                        </div>
+                        <b>40%</b>
+                        <label>Moderate</label>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SECOND ROW ================= -->
+
+        <section class="second-grid">
+
+
+            <!-- RECOMMENDED ACTION -->
+
+            <div class="card">
+
+                <h3>3. Recommended Action</h3>
+
+                <ul class="recommendations">
+
+                    <li>✓ Use Tricyclazole 75 WP @ 0.6 g/litre of water</li>
+                    <li>✓ Spray in the early morning or late evening</li>
+                    <li>✓ Ensure good field drainage</li>
+                    <li>✓ Remove and destroy infected leaves</li>
+                    <li>✓ Avoid excessive nitrogen fertilizers</li>
+
+                </ul>
+
+                <a href="#">View Detailed Guide →</a>
+
+            </div>
+
+
+            <!-- BEST TIME -->
+
+            <div class="card time-card">
+
+                <h3>4. Best Time to Act</h3>
+
+                <span>Tomorrow</span>
+
+                <h2>6:00 AM - 9:00 AM</h2>
+
+                <p>
+                    Low rain probability and moderate humidity –
+                    best time for spraying.
+                </p>
+
+                <div class="time-gauge">
+                    🌅
+                </div>
+
+                <div class="optimal">
+                    ✓ Optimal Window
+                </div>
+
+            </div>
+
+
+            <!-- HEALTH TREND -->
+
+            <div class="card trend-card">
+
+                <div class="card-heading">
+                    <h3>Crop Health Trend</h3>
+
+                    <select>
+                        <option>Last 7 Days</option>
+                        <option>Last 30 Days</option>
+                    </select>
+                </div>
+
+                <div class="chart">
+
+                    <div class="chart-line"></div>
+
+                    <div class="chart-point p1"></div>
+                    <div class="chart-point p2"></div>
+                    <div class="chart-point p3"></div>
+                    <div class="chart-point p4"></div>
+                    <div class="chart-point p5"></div>
+                    <div class="chart-point p6"></div>
+                    <div class="chart-point p7"></div>
+
+                </div>
+
+                <div class="improvement">
+                    ↑ 18% improvement
+                    <small>vs last 7 days</small>
+                </div>
+
+            </div>
+
+
+            <!-- ENVIRONMENT -->
+
+            <div class="card environment-card">
+
+                <h3>Environmental Conditions</h3>
+
+                <div class="environment-grid">
+
+                    <div>
+                        <strong>29°C</strong>
+                        <span>Temperature</span>
+                    </div>
+
+                    <div>
+                        <strong>78%</strong>
+                        <span>Humidity</span>
+                    </div>
+
+                    <div>
+                        <strong>30%</strong>
+                        <span>Rain Chance</span>
+                    </div>
+
+                    <div>
+                        <strong>8 km/h</strong>
+                        <span>Wind Speed</span>
+                    </div>
+
+                </div>
+
+                <div class="suitability">
+
+                    <div class="suitability-circle">
+                        85%
+                        <small>Good</small>
+                    </div>
+
+                    <p>
+                        Weather conditions are
+                        <strong>favorable</strong>
+                        for spraying tomorrow morning.
+                    </p>
+
+                    <button>✓ Suitable</button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= BOTTOM ROW ================= -->
+
+        <section class="bottom-grid">
+
+            <div class="bottom-card">
+
+                <div class="bottom-heading">
+                    <h3>🌾 Market Prices (Live)</h3>
+                    <a href="#">View All →</a>
+                </div>
+
+                <div class="market">
+
+                    <div>
+                        <span>🌾 Rice (Paddy)</span>
+                        <strong>₹ 2,183 /quintal</strong>
+                        <small>↑ 2.4%</small>
+                    </div>
+
+                    <div>
+                        <span>🌶️ Chilli</span>
+                        <strong>₹ 7,850 /quintal</strong>
+                        <small>↑ 3.1%</small>
+                    </div>
+
+                    <div>
+                        <span>🌱 Cotton</span>
+                        <strong>₹ 6,620 /quintal</strong>
+                        <small>↓ 1.2%</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="bottom-card expert">
+
+                <h3>💡 Expert Tip of the Day</h3>
+
+                <p>
+                    Regular monitoring and timely action can reduce
+                    yield loss by up to 30%. Stay one step ahead!
+                </p>
+
+                <small>— AgriGenji Expert</small>
+
+            </div>
+
+
+            <div class="bottom-card">
+
+                <div class="bottom-heading">
+                    <h3>👥 Community Discussions</h3>
+                    <a href="#">View All →</a>
+                </div>
+
+                <div class="discussion">
+
+                    <div class="avatar">👨‍🌾</div>
+
+                    <div>
+                        <strong>Ramesh, Guntur</strong>
+                        <p>How to control blast in paddy organically?</p>
+                        <small>2h ago · 💬 12</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="bottom-card pro">
+
+                <h3>Upgrade to AgriGenji Pro 🌿</h3>
+
+                <p>
+                    Unlock advanced AI insights,
+                    detailed reports & more.
+                </p>
+
+                <button>👑 Upgrade Now</button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="script.js"></script>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>
