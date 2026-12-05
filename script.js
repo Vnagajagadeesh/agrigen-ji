@@ -160,6 +160,32 @@ const SYMPTOM_RULES = {
             "Confirm diagnosis with local agronomy center",
         ],
     },
+    "rice:white_spots": {
+        title: "Possible Bacterial Leaf Blight / Sheath Check",
+        scientific: "Water-soaked / pale streaks (Rule Match)",
+        notes: [
+            "Pale or whitish leaf streaks can indicate bacterial or nutrient stress",
+            "Standing water and wind-driven rain accelerate spread",
+        ],
+        actions: [
+            "Drain excess standing water if field is waterlogged",
+            "Avoid top-dressing high nitrogen during active lesion spread",
+            "Consult local agronomy extension before applying bactericide",
+        ],
+    },
+    "chilli:white_spots": {
+        title: "Possible Powdery Mildew / Mite Stippling",
+        scientific: "Fungal or sucking-pest pattern (Rule Match)",
+        notes: [
+            "White patches on lower/upper leaf surfaces suggest mildew or mite feeding",
+            "Check leaf undersides with a hand lens",
+        ],
+        actions: [
+            "Remove severely affected lower leaves to improve airflow",
+            "Avoid late-evening overhead watering",
+            "Confirm with local extension officer before spray selection",
+        ],
+    },
     healthy: {
         title: "No Stress Pattern Selected",
         scientific: "Baseline Monitoring",
@@ -221,7 +247,10 @@ function runRuleAdvisory() {
 
     const actionList = document.getElementById("actionList");
     actionList.innerHTML = "";
-    rule.actions.forEach((a) => {
+    const weatherTimingAdvice = (latestWeather.rainChance >= 40 || latestWeather.windSpeed >= 18)
+        ? `Weather-aware timing: Delay foliar sprays (${Math.round(latestWeather.rainChance)}% rain chance, ${Math.round(latestWeather.windSpeed)} km/h wind)`
+        : "Weather-aware timing: Morning window (6:00 AM - 9:00 AM) is favorable for treatment";
+    [...rule.actions, weatherTimingAdvice].forEach((a) => {
         const li = document.createElement("li");
         li.textContent = `✓ ${a}`;
         actionList.appendChild(li);
@@ -313,16 +342,33 @@ function applyWeatherToDOM(current, daily, isFallback) {
     });
 }
 
+async function fetchWithRetry(url, retries = 1, timeoutMs = 8000) {
+    let lastError = null;
+    for (let attempt = 0; attempt <= retries; attempt++) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+            const res = await fetch(url, { signal: controller.signal });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return await res.json();
+        } catch (err) {
+            lastError = err;
+            if (attempt < retries) {
+                await new Promise((r) => setTimeout(r, 500 * (attempt + 1)));
+            }
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+    throw lastError || new Error("Weather fetch failed");
+}
+
 async function loadWeather() {
     const badge = document.getElementById("weatherStatusBadge");
     if (badge) badge.textContent = "● Fetching...";
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${VIJAYAWADA_COORDS.lat}&longitude=${VIJAYAWADA_COORDS.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&daily=temperature_2m_max,precipitation_probability_max,weather_code&forecast_days=5&timezone=auto`;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
     try {
-        const res = await fetch(url, { signal: controller.signal });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
+        const data = await fetchWithRetry(url, 1, 8000);
         const c = data.current || {};
         const d = data.daily || {};
         const meta = weatherIconForCode(c.weather_code ?? 1);
@@ -361,8 +407,6 @@ async function loadWeather() {
             ],
             true
         );
-    } finally {
-        clearTimeout(timer);
     }
 }
 

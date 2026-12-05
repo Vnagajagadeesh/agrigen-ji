@@ -36,6 +36,8 @@ class TestAgriGenji(unittest.TestCase):
         self.assertEqual(idx, alt, "agrigenji.html should stay in sync with index.html")
         js = (ROOT / "script.js").read_text(encoding="utf-8")
         self.assertIn("AbortController", js)
+        self.assertIn("fetchWithRetry", js)
+        self.assertIn("Weather-aware timing", js)
         css = (ROOT / "style.css").read_text(encoding="utf-8")
         self.assertIn("prefers-reduced-motion", css)
 
