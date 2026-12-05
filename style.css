@@ -266,8 +266,17 @@ select {
     background: transparent;
     border: none;
     outline: none;
-
     color: white;
+}
+
+.search-box input:focus-visible,
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+.upload-area:focus-visible {
+    outline: 2px solid #20ff72;
+    outline-offset: 2px;
+}
     width: 100%;
 }
 
