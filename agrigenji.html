@@ -1,11 +1,265 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=index.html">
-  <title>Redirecting to AgriGenji AI</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriGenji AI - Smart Farming Prototype</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 </head>
 <body>
-  <p>Redirecting to <a href="index.html">index.html</a>...</p>
+
+<div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+        <div class="logo">
+            <div class="logo-icon"><i data-lucide="leaf"></i></div>
+            <div>
+                <h1>AgriGenji AI</h1>
+                <span>Smart Farming Prototype</span>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <a href="#section-hero" class="nav-item active"><i data-lucide="home"></i><span>Dashboard</span></a>
+            <a href="#section-diagnosis" class="nav-item"><i data-lucide="scan-line"></i><span>Symptom Check</span></a>
+            <a href="#section-forecast" class="nav-item"><i data-lucide="cloud-sun"></i><span>Weather</span></a>
+            <a href="#section-advisory" class="nav-item"><i data-lucide="sprout"></i><span>Crop Advisory</span></a>
+            <a href="#section-market" class="nav-item"><i data-lucide="bar-chart-3"></i><span>Market Prices</span></a>
+        </nav>
+
+        <div class="ai-assistant">
+            <div class="assistant-title">
+                <span><i data-lucide="bot"></i> Advisory Mode</span>
+                <small>● Rule-Based</small>
+            </div>
+            <div class="robot" aria-hidden="true">🤖</div>
+            <div class="assistant-message">
+                <strong>Prototype Notice</strong>
+                <p>Weather uses live Open-Meteo API. Disease advisor uses rule-based symptom matching (no ML model).</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="sidebar">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <div class="search-box">
+                <i data-lucide="search" aria-hidden="true"></i>
+                <input id="searchInput" type="text" aria-label="Search crops or symptoms" placeholder="Search crop or symptom (e.g. blast, wilt)...">
+            </div>
+
+            <div class="location">
+                <i data-lucide="map-pin" aria-hidden="true"></i>
+                <div>
+                    <strong id="locationLabel">Vijayawada, Andhra Pradesh</strong>
+                    <small>Lat 16.5062° N, Long 80.6480° E</small>
+                </div>
+            </div>
+
+            <button class="language" id="refreshWeatherBtn" type="button" aria-label="Refresh live weather">
+                ↻ Refresh Weather
+            </button>
+        </header>
+
+        <section class="hero" id="section-hero">
+            <div class="hero-content">
+                <h2>Crop Health &amp; Live Weather Advisory</h2>
+                <p>Live Open-Meteo weather telemetry paired with a rule-based symptom checklist prototype.</p>
+
+                <div class="quick-actions">
+                    <a href="#section-diagnosis" class="quick-action" style="text-decoration:none;color:inherit;">
+                        <i data-lucide="upload"></i>
+                        <div><strong>Upload</strong><small>Leaf Photo</small></div>
+                    </a>
+                    <a href="#section-diagnosis" class="quick-action" style="text-decoration:none;color:inherit;">
+                        <i data-lucide="scan"></i>
+                        <div><strong>Symptom Check</strong><small>Rule-Based</small></div>
+                    </a>
+                    <a href="#section-advisory" class="quick-action" style="text-decoration:none;color:inherit;">
+                        <i data-lucide="heart-pulse"></i>
+                        <div><strong>Get Advice</strong><small>Actionable Steps</small></div>
+                    </a>
+                    <a href="#section-forecast" class="quick-action" style="text-decoration:none;color:inherit;">
+                        <i data-lucide="bell-ring"></i>
+                        <div><strong>Weather Check</strong><small>Open-Meteo</small></div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="live-weather" id="weatherWidget">
+                <div class="weather-header">
+                    <strong>Live Weather</strong>
+                    <span id="weatherStatusBadge">⏳ Loading...</span>
+                </div>
+                <div class="weather-main">
+                    <div class="weather-temperature">
+                        <div class="weather-icon" id="weatherIcon">🌤️</div>
+                        <div>
+                            <strong id="weatherTemp">--°C</strong>
+                            <small id="weatherCondition">Fetching Open-Meteo...</small>
+                        </div>
+                    </div>
+                    <div class="weather-data">
+                        <div><span>💧 Humidity</span><strong id="weatherHumidity">--%</strong></div>
+                        <div><span>🌬 Wind Speed</span><strong id="weatherWind">-- km/h</strong></div>
+                        <div><span>🌧 Rain Chance</span><strong id="weatherRain">--%</strong></div>
+                        <div><span>🌡 Feels Like</span><strong id="weatherFeels">--°C</strong></div>
+                    </div>
+                </div>
+                <div class="weather-footer">
+                    <span id="weatherUpdated">Connecting to Open-Meteo...</span>
+                    <a href="#section-forecast">5-Day Forecast →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard-grid" id="section-diagnosis">
+            <div class="card upload-card">
+                <h3>1. Upload Leaf Image &amp; Select Symptoms</h3>
+
+                <div class="upload-area" id="uploadArea" tabindex="0" role="button" aria-label="Upload leaf image">
+                    <i data-lucide="cloud-upload"></i>
+                    <strong>Drag &amp; Drop or Click to Upload</strong>
+                    <span>JPG, PNG, WebP up to 10MB</span>
+                    <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp">
+                </div>
+
+                <p id="uploadError" role="alert" style="display:none;color:#ff6b6b;font-size:12px;margin-top:8px;"></p>
+
+                <div class="uploaded-image">
+                    <img id="preview" src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=700&q=80" alt="Selected crop leaf preview">
+                    <button id="removeImage" type="button" aria-label="Reset uploaded image">×</button>
+                    <div class="image-info">
+                        <span id="imageName">sample_leaf.jpg (default)</span>
+                        <span id="imageSize">Demo preview</span>
+                    </div>
+                </div>
+
+                <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">
+                    <label for="cropSelect" style="font-size:12px;opacity:.85;">Crop Type</label>
+                    <select id="cropSelect" style="padding:8px;border-radius:8px;background:#09271e;color:#fff;border:1px solid rgba(255,255,255,.15);">
+                        <option value="rice">Rice (Paddy)</option>
+                        <option value="chilli">Chilli</option>
+                        <option value="cotton">Cotton</option>
+                    </select>
+
+                    <label for="symptomSelect" style="font-size:12px;opacity:.85;">Observed Symptom</label>
+                    <select id="symptomSelect" style="padding:8px;border-radius:8px;background:#09271e;color:#fff;border:1px solid rgba(255,255,255,.15);">
+                        <option value="spindle_lesions">Spindle-shaped lesions with gray center</option>
+                        <option value="leaf_curl">Upward leaf curling &amp; yellowing</option>
+                        <option value="white_spots">White powdery patches on leaves</option>
+                        <option value="healthy">Green uniform leaves, no spots</option>
+                    </select>
+                </div>
+
+                <button class="analyze-btn" id="analyzeBtn" type="button" style="margin-top:12px;">
+                    🔍 Run Rule-Based Check
+                </button>
+            </div>
+
+            <div class="card diagnosis-card" id="diagnosisCard">
+                <h3>2. Advisory Result (Rule-Based Prototype)</h3>
+                <span class="confidence-label" id="diagBadge">Prototype Checklist</span>
+
+                <div class="diagnosis-main">
+                    <div>
+                        <h2 id="diagTitle">Rice Leaf Blast</h2>
+                        <em id="diagScientific">Pyricularia oryzae (Rule Match)</em>
+                    </div>
+                    <div class="confidence-circle">
+                        <strong id="diagMatch">Rule</strong>
+                        <span>No ML</span>
+                    </div>
+                </div>
+
+                <div class="symptoms" id="diagNotes">
+                    <h4>Matched Indicators</h4>
+                    <p>✓ Spindle-shaped lesions with gray center</p>
+                    <p>✓ Elevated humidity risk when RH &gt; 75%</p>
+                    <p style="opacity:.75;font-size:12px;margin-top:8px;">⚠ Educational rule-based check only — not an ML diagnosis.</p>
+                </div>
+
+                <div class="risk">
+                    <div>
+                        <span>Weather-Adjusted Risk</span>
+                        <strong id="diagRisk">Moderate</strong>
+                    </div>
+                    <div class="risk-bar"><span id="diagRiskBar" style="width:55%;"></span></div>
+                </div>
+            </div>
+
+            <div class="card forecast-card" id="section-forecast">
+                <h3>5-Day Weather &amp; Spraying Forecast</h3>
+                <div class="forecast" id="forecastGrid">
+                    <div class="day"><span>⏳</span><small>Loading</small><strong>--°C</strong><div class="bar"><span style="height:20%"></span></div><b>--%</b><span>Pending</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="second-grid" id="section-advisory">
+            <div class="card">
+                <h3>3. Recommended Action</h3>
+                <ul class="recommendations" id="actionList">
+                    <li>✓ Inspect leaf undersides and remove heavily infected foliage</li>
+                    <li>✓ Spray during calm early-morning hours when rain chance &lt; 40%</li>
+                    <li>✓ Maintain proper field drainage and balanced nitrogen</li>
+                    <li>✓ Consult a local agricultural extension officer before chemical application</li>
+                </ul>
+            </div>
+
+            <div class="card time-card">
+                <h3>4. Spraying Window Guidance</h3>
+                <span>Next Window</span>
+                <h2 id="sprayWindow">6:00 AM - 9:00 AM</h2>
+                <p id="sprayNote">Waiting for live wind and rain probability from Open-Meteo.</p>
+                <div class="time-gauge" aria-hidden="true">🌅</div>
+                <div class="optimal" id="sprayBadge">Checking...</div>
+            </div>
+
+            <div class="card environment-card" style="grid-column: span 2;">
+                <h3>Environmental Conditions (Live)</h3>
+                <div class="environment-grid">
+                    <div><strong id="envTemp">--°C</strong><span>Temperature</span></div>
+                    <div><strong id="envHumidity">--%</strong><span>Humidity</span></div>
+                    <div><strong id="envRain">--%</strong><span>Rain Chance</span></div>
+                    <div><strong id="envWind">-- km/h</strong><span>Wind Speed</span></div>
+                </div>
+                <div class="suitability">
+                    <div class="suitability-circle" id="suitabilityScore">--%<small>Wait</small></div>
+                    <p id="suitabilityText">Calculating spraying suitability from Open-Meteo forecast...</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="bottom-grid" id="section-market">
+            <div class="bottom-card">
+                <div class="bottom-heading">
+                    <h3>🌾 Reference Mandi Prices (Static Sample)</h3>
+                </div>
+                <div class="market">
+                    <div><span>🌾 Rice (Paddy)</span><strong>₹ 2,183 /quintal</strong><small>Sample</small></div>
+                    <div><span>🌶️ Chilli</span><strong>₹ 7,850 /quintal</strong><small>Sample</small></div>
+                    <div><span>🌱 Cotton</span><strong>₹ 6,620 /quintal</strong><small>Sample</small></div>
+                </div>
+            </div>
+
+            <div class="bottom-card expert">
+                <h3>💡 Field Tip</h3>
+                <p>Regular field scouting and weather-timed spraying help reduce avoidable crop stress.</p>
+                <small>— AgriGenji Prototype</small>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+<script src="script.js"></script>
+<script>
+    if (window.lucide) { lucide.createIcons(); }
+</script>
 </body>
 </html>

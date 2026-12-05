@@ -290,22 +290,37 @@ function applyWeatherToDOM(current, daily, isFallback) {
         card.className = "day";
         const risk = d.rainChance >= 60 ? "High" : d.rainChance >= 30 ? "Moderate" : "Low";
         const riskClass = risk === "High" ? "high" : risk === "Low" ? "low" : "";
-        card.innerHTML = `
-            <span>${d.icon}</span>
-            <small>${d.label}</small>
-            <strong>${Math.round(d.tempMax)}°C</strong>
-            <div class="bar"><span style="height:${Math.max(10, Math.min(100, d.rainChance))}%"></span></div>
-            <b>${Math.round(d.rainChance)}%</b>
-            <span class="${riskClass}">${risk}</span>
-        `;
+
+        const iconEl = document.createElement("span");
+        iconEl.textContent = d.icon;
+        const labelEl = document.createElement("small");
+        labelEl.textContent = d.label;
+        const tempEl = document.createElement("strong");
+        tempEl.textContent = `${Math.round(d.tempMax)}°C`;
+        const barEl = document.createElement("div");
+        barEl.className = "bar";
+        const fillEl = document.createElement("span");
+        fillEl.style.height = `${Math.max(10, Math.min(100, d.rainChance))}%`;
+        barEl.appendChild(fillEl);
+        const pctEl = document.createElement("b");
+        pctEl.textContent = `${Math.round(d.rainChance)}%`;
+        const riskEl = document.createElement("span");
+        if (riskClass) riskEl.className = riskClass;
+        riskEl.textContent = risk;
+
+        card.append(iconEl, labelEl, tempEl, barEl, pctEl, riskEl);
         forecastGrid.appendChild(card);
     });
 }
 
 async function loadWeather() {
+    const badge = document.getElementById("weatherStatusBadge");
+    if (badge) badge.textContent = "● Fetching...";
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${VIJAYAWADA_COORDS.lat}&longitude=${VIJAYAWADA_COORDS.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&daily=temperature_2m_max,precipitation_probability_max,weather_code&forecast_days=5&timezone=auto`;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
     try {
-        const res = await fetch(url);
+        const res = await fetch(url, { signal: controller.signal });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         const c = data.current || {};
@@ -346,6 +361,8 @@ async function loadWeather() {
             ],
             true
         );
+    } finally {
+        clearTimeout(timer);
     }
 }
 

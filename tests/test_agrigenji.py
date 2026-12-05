@@ -30,6 +30,15 @@ class TestAgriGenji(unittest.TestCase):
         for dom_id in ids:
             self.assertIn(f'id="{dom_id}"', html, f"Missing DOM id in index.html: {dom_id}")
 
+    def test_html_files_in_sync_and_hardened(self):
+        idx = (ROOT / "index.html").read_text(encoding="utf-8")
+        alt = (ROOT / "agrigenji.html").read_text(encoding="utf-8")
+        self.assertEqual(idx, alt, "agrigenji.html should stay in sync with index.html")
+        js = (ROOT / "script.js").read_text(encoding="utf-8")
+        self.assertIn("AbortController", js)
+        css = (ROOT / "style.css").read_text(encoding="utf-8")
+        self.assertIn("prefers-reduced-motion", css)
+
 
 if __name__ == "__main__":
     unittest.main()
